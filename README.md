@@ -234,12 +234,13 @@ Deleting is where that breaks down. The foreign key `fk_chunk_article ... ON DEL
 ([`schema.sql`](sql/schema.sql)) does remove an article's chunk rows, but a cascade can leave the vector
 index unable to reach *other* rows that still exist: searches silently return fewer rows than asked for,
 with no error, and nothing short of rebuilding the index fixes it. This is
-[MDEV-41227](https://jira.mariadb.org/browse/MDEV-41227), confirmed and open. We reproduced it on 13.0.2
-with [`cascade_repro.sql`](sql/retrieval/cascade_repro.sql): one cascade delete of 8 rows left an
-unfiltered `LIMIT 10` search returning between 0 and 7 rows across six fresh builds, while deleting the same
-rows directly returned 10 every time. `FLUSH TABLES` on the affected tables did not clear it — with the
-caveat that we flushed only those tables by name, and have not checked that this clears the vector-index
-cache as an unqualified `FLUSH TABLES` would.
+[MDEV-41227](https://jira.mariadb.org/browse/MDEV-41227), confirmed and open. The ticket reports it on
+cosine indexes, which is what this schema uses; Euclidean and MariaDB's default index are reported
+unaffected. We reproduced it on 13.0.2 with [`cascade_repro.sql`](sql/retrieval/cascade_repro.sql): one
+cascade delete of 8 rows left an unfiltered `LIMIT 10` search returning between 0 and 7 rows on three fresh
+builds, while deleting the same rows directly returned 10 on three more. `FLUSH TABLES` on the affected
+tables did not clear it — with the caveat that we flushed only those tables by name, and have not checked
+that this clears the vector-index cache as an unqualified `FLUSH TABLES` would.
 
 This repository never cascades into an indexed table: [`fixture.sql`](sql/fixture.sql) deletes `chunks`
 before `articles`, and `ingest.py` drops the vector index before reloading. **The rule for anyone else:
