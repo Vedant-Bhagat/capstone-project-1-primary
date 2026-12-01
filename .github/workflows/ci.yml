@@ -149,3 +149,14 @@ jobs:
           echo "::group::minimal_repro.sql on mariadb:${{ matrix.mariadb }}"
           $DB -t < sql/retrieval/minimal_repro.sql             || echo "::warning::minimal_repro.sql did not complete on ${{ matrix.mariadb }} -- it needs the SEQUENCE plugin for seq_1_to_2048"
           echo "::endgroup::"
+
+      # The newcomer's worked example. It uses its own database, so it runs
+      # whatever state wikirag is in, and finishes in under a second.
+      #
+      # It GATES on exit status only: a tutorial that errors on a supported
+      # version is broken for the reader, and this is the step that checks the
+      # 11.8 claim on a real 11.8. It does NOT assert on its output: the
+      # unhinted plan in step 4 is a cost decision that can differ by version,
+      # which is why its comments say "on 13.0.2 this showed".
+      - name: Tutorial runs end to end (gates on exit status)
+        run: $DB -t < sql/tutorial.sql
