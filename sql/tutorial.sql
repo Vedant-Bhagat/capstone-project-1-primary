@@ -225,8 +225,10 @@ LIMIT 3;
 --     there is no sync job and no window where the rows disagree. That is
 --     true for the data. The vector INDEX is another matter: after a
 --     foreign-key ON DELETE CASCADE it can drift from the rows and miss some
---     of them (https://jira.mariadb.org/browse/MDEV-41227). Deleting the
---     child rows directly, before the parent, does not trigger it.
+--     of them (https://jira.mariadb.org/browse/MDEV-41227). The ticket
+--     reports it for cosine indexes, and this tutorial's index is
+--     DISTANCE=cosine, so the caveat applies here. Deleting the child rows
+--     directly, before the parent, does not trigger it.
 --   * The planner is visible. EXPLAIN and FORCE INDEX (step 4) let you see
 --     and control the plan, which is how this repo found and worked around
 --     the under-return above.

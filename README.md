@@ -27,6 +27,10 @@ SQL statement, then measures honestly what the approximate index costs in accura
 
 ## Try this
 
+New to vector search in MariaDB? Start with [`sql/tutorial.sql`](sql/tutorial.sql), a standalone walkthrough
+of the feature in one command, `mariadb -u root -t < sql/tutorial.sql`. It needs no Python and no corpus, runs
+in about a second in its own database, and never touches `wikirag`.
+
 The one query worth copying: meaning, a relational filter and a join, in one statement. It runs on the
 2,000-chunk fixture, which takes two commands — `mariadb -u root < sql/schema.sql`, then
 `mariadb -u root < sql/fixture.sql` (~11 s, per *Quickstart*). **Both wipe the `wikirag` database**; see
