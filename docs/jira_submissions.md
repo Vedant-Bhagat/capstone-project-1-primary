@@ -6,19 +6,47 @@ gates were already closed — the prior-art search, and the reduction to
 call, and all three of us agreed to post, with the three caveats named in
 [`bug_report_draft.md`](bug_report_draft.md) carried into the text.
 
-Posting order is deliberate and is argued in `bug_report_draft.md`: two contributions to open work first,
-the opinion about a default last. Filing the default first, into a project that has twice declined recall
-reports, would spend our credibility on the weakest of the three.
+**Asked for directly, 2026-12-03.** In the final meeting, Kaj Arnö said four findings from the room were
+not yet filed, and Robert Silén named ours: *“one Golden Records was about the MHNSW default — that by
+raising the M from 6 to 16, improve the results. So that’s something that could be documented maybe better
+… or filed in Jira.”* Submission 3 below is that finding, already written.
+
+**Posting order, revised 2026-12-04.** It was: two contributions to open work first, the opinion about a
+default last — because filing the default first, into a project that has twice declined recall reports,
+would spend our credibility on the weakest of the three. That reasoning is spent: a Foundation
+representative has now asked for the default finding by name, so it no longer needs the other two to earn
+a hearing. **Submission 3 goes first.** 1 and 2 keep their own order and remain worth posting, with the
+checks noted in the table.
+
+Post in the team's name — *Team Golden Record, Constructor University, with the MariaDB Foundation* —
+since that is how the Foundation refers to us and how Robert will credit the work in his blog.
 
 The SQL below is a compacted form of `sql/retrieval/minimal_repro.sql` — same data, same query, explanatory
 comments stripped so it fits in a comment box. It was run on 12.3.3 immediately before being pasted here and
 reproduced 6 of 8, matching the committed version exactly.
 
-| # | Where | What | Posted |
-|---|---|---|---|
-| 1 | comment on [MDEV-37709](https://jira.mariadb.org/browse/MDEV-37709) | the missing minimal test case | ☐ |
-| 2 | comment on [MDEV-34774](https://jira.mariadb.org/browse/MDEV-34774) | still present after the 11.7.1 fix | ☐ |
-| 3 | a new issue | `mhnsw_default_m = 6` is too low for real text | ☐ |
+| Order | # | Where | What | Posted |
+|---|---|---|---|---|
+| **first** | 3 | a new issue | `mhnsw_default_m = 6` is too low for real text | ☐ |
+| then | 1 | comment on [MDEV-37709](https://jira.mariadb.org/browse/MDEV-37709) | the missing minimal test case | ☐ |
+| then | 2 | comment on [MDEV-34774](https://jira.mariadb.org/browse/MDEV-34774) | still present after the fix it cites | ☐ |
+| optional | 4 | comment on [MDEV-41227](https://jira.mariadb.org/browse/MDEV-41227) | an independent reproduction of someone else's finding | ☐ |
+
+**Jira checked through its REST API on 2026-12-04, before posting anything:**
+
+- **Nothing of ours is up.** MDEV-37709 has exactly one comment, by Sergei Golubchik (2025-09-22), asking
+  for a trimmed test case or an FTP upload — which is precisely what submission 1 supplies. MDEV-34774 has
+  two, both his. So all three drafts are still unposted; no box below was ticked and forgotten.
+- **Submission 3 is not a duplicate.** Sixteen issues mention `mhnsw_default_m`; none proposes raising it,
+  and none reports M=6 giving poor recall on real text embeddings. The nearest are MDEV-41649 (a better
+  default for `mhnsw_max_cache_size`, Stalled), MDEV-38863 (configurable `ef_construction`, Won't Fix) and
+  MDEV-35320 (non-default M is not replicated, Open). Caveat: that was a text search for the variable name,
+  so a ticket discussing M without naming it would not have shown up.
+- **Submission 2 needs one correction before it goes up.** It says the issue is “marked Fixed in 11.7.1”.
+  The ticket is Closed/Fixed, and Golubchik's own comment says *“fixed in MDEV-35032”*. Check the fixVersion
+  field and name the right one, or drop the version claim.
+- Both tickets for 1 and 2 are **closed**, and comments on closed tickets go unread, which is why
+  `bug_explainer.html` already records the Zulip step. Submission 3 is a new issue and has no such problem.
 
 Tick each box and record the comment URL or MDEV number as it goes up, so the process write-up can cite it
 rather than describe it.
@@ -40,8 +68,9 @@ whoever reads the comment without downloading anything.
 ```
 h3. The same symptom, with the minimal test case this ticket was closed for wanting
 
-We hit exactly this on a RAG project over Wikipedia (a Constructor University capstone, with the MariaDB
-Foundation) and reduced it to 2,048 rows of pure SQL, since this ticket was closed Incomplete only because
+We hit exactly this on a RAG project over Wikipedia (Team Golden Record, a Constructor University capstone
+with the MariaDB Foundation) and reduced it to 2,048 rows of pure SQL, since this ticket was closed
+Incomplete only because
 the 250 MB dump could not be shrunk. No corpus, no embedding model, no Python, no RAND() -- every vector is
 a deterministic function of its row id, so it loads byte-identical anywhere. Runs in about a second.
 
@@ -176,8 +205,11 @@ defect -- we would rather flag it on the existing ticket than file a duplicate.
 
 ## 3 — New issue
 
-Only after 1 and 2 are up. **Type:** Task — not Bug; this is a default we believe is set too low, not
-incorrect behaviour. **Component:** vector search. **Affects:** 11.8, 12.3.3, current release.
+**Post this one first** — see the revised order above; it is the finding Robert Silén asked for by name on
+2026-12-03. **Type:** Task — not Bug; this is a default we believe is set too low, not incorrect
+behaviour. **Component:** vector search. **Affects:** 11.8, 12.3.3, current release.
+
+Checked on 2026-12-04: no existing issue proposes raising this default, so this is not a duplicate.
 
 **Summary line:**
 
@@ -213,7 +245,8 @@ search over the identical vectors.
 recall and that text-retrieval workloads should raise it. A user who takes the defaults currently gets 83%
 recall with nothing in the output to indicate it.
 
-Method, the full sweep and the harness are public:
+Filed by *Team Golden Record*, a Constructor University capstone project run with the MariaDB Foundation.
+Method, the full sweep and the harness are public, including the scripts that produced every number above:
 https://github.com/Vedant-Bhagat/capstone-project-1-primary
 
 Two caveats we would rather state than have found. All latency figures come from a single Windows laptop, so
@@ -223,9 +256,48 @@ embedding model -- which is the point of the report, but also its limit.
 
 ---
 
+## 4 — Comment on MDEV-41227 (optional)
+
+Robert Silén attributed the `ON DELETE CASCADE` finding to another team on 2026-12-03, and
+[MDEV-41227](https://jira.mariadb.org/browse/MDEV-41227) is already Confirmed, so **this claims nothing and
+is not one of our findings.** What it adds is an independent reproduction from a different corpus, in a
+self-contained script with a control — the kind of thing Robert said had been useful when another team's
+test data “went forward” on a ticket that turned out to be a duplicate. Post it only if we think the script
+earns its place; skipping it costs nothing.
+
+```
+h3. An independent reproduction, self-contained, with a direct-delete control
+
+Not claiming the finding -- we arrived at the same symptom from a different direction and are posting the
+script, nothing more. We hit it on a RAG project over Wikipedia (Team Golden Record, a Constructor
+University capstone with the MariaDB Foundation) while writing a transaction test, and reduced it to one
+file that needs no corpus, no embedding model and no RAND():
+
+https://github.com/Vedant-Bhagat/capstone-project-1-primary/blob/main/sql/retrieval/cascade_repro.sql
+
+It creates its own database, loads 250 parent rows and 2,000 384-dimensional child vectors from a
+deterministic function of the row id, then adds a cosine VECTOR INDEX with M=6 written into the DDL. On
+each of three fresh builds it deletes one parent row, so ON DELETE CASCADE removes that parent's 8
+children, and counts what an unfiltered ORDER BY VEC_DISTANCE_COSINE ... LIMIT 10 returns through the index
+against an IGNORE INDEX scan over the same remaining 1,992 rows. With 1,992 rows left both should return
+10.
+
+On 13.0.2: after the cascade the index returned fewer rows than the exact scan on 3 of 3 builds, the worst
+0 of 10. Deleting the same 8 rows directly rather than through the cascade returned 10 of 10 on 3 of 3
+builds, which matches this ticket's report that direct DELETE is unaffected. FLUSH TABLES on those tables
+by name did not clear it -- we flushed only those tables, to protect an unrelated database on the same
+server, so we have not checked whether an unqualified FLUSH TABLES would.
+
+The script prints its own verdict, so a server where this is fixed reports NOT REPRODUCED rather than
+leaving the output to be read by eye. We offer no cause.
+```
+
+---
+
 ## Caveats we agreed to carry into all three
 
-Named in `bug_report_draft.md`, and not to be dropped when posting:
+Named in `bug_report_draft.md`, and not to be dropped when posting. They apply to 1, 2 and 3; post 4
+claims nothing, so only the first applies to it:
 
 1. **We have been wrong about this finding twice already**, in public, in this repository's own history:
    finding 7c was withdrawn as a false negative, and "deterministic" was withdrawn after 10/0/2/3/0 across
