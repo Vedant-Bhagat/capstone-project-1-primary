@@ -27,7 +27,7 @@ reproduced 6 of 8, matching the committed version exactly.
 
 | Order | # | Where | What | Posted |
 |---|---|---|---|---|
-| **first** | 3 | a new issue | `mhnsw_default_m = 6` is too low for real text | ☐ |
+| **first** | 3 | [**MDEV-42846**](https://jira.mariadb.org/browse/MDEV-42846) | `mhnsw_default_m = 6` is too low for real text | ☑ **posted 2026-12-04** |
 | then | 1 | comment on [MDEV-37709](https://jira.mariadb.org/browse/MDEV-37709) | the missing minimal test case | ☐ |
 | then | 2 | comment on [MDEV-34774](https://jira.mariadb.org/browse/MDEV-34774) | still present after the fix it cites | ☐ |
 | optional | 4 | comment on [MDEV-41227](https://jira.mariadb.org/browse/MDEV-41227) | an independent reproduction of someone else's finding | ☐ |
@@ -50,6 +50,14 @@ reproduced 6 of 8, matching the committed version exactly.
 
 Tick each box and record the comment URL or MDEV number as it goes up, so the process write-up can cite it
 rather than describe it.
+
+**Submission 3 is filed: [MDEV-42846](https://jira.mariadb.org/browse/MDEV-42846)**, 2026-12-04, by Vedant.
+Type Task, component Vector search, affects 11.8.9 and 12.3.3, status Open, no resolution and no comments
+yet. Checked after posting: the recall table rendered as a real table, the repository link is clickable,
+and the MDEV-35071 / MDEV-36317 references render struck through, which is only how Jira styles links to
+closed issues. Two stray braces, `{{` at the start of the description and `}}` at the end, show as literal
+characters; harmless, and left as posted. This is the finding Robert Silén asked for on 2026-12-03, so the
+meeting's request to our team is answered.
 
 [`bug_explainer.html`](bug_explainer.html) is the same case written for someone with no background in the
 project or in vector search: the three-route comparison, the four alternative explanations we eliminated,
